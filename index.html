@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPro — Badr University of Cairo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PAGE: Auth (Login / Register)
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="auth-page" class="page">
+    <div class="login-container">
+
+        <!-- LOGIN FORM -->
+        <div id="login-form" class="login-box">
+            <div class="logo-section">
+                <div style="font-size:5rem;margin-bottom:10px">🎓</div>
+                <h1>EduPro</h1>
+                <p>Badr University of Cairo — Learning Platform</p>
+            </div>
+
+            <div id="login-alert" class="alert"></div>
+
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password">
+            </div>
+
+            <button class="btn btn-primary" onclick="login()">🔐 Sign In</button>
+
+            <div class="toggle-auth">
+                Don't have an account? <a onclick="toggleAuth('register')">Create Account</a>
+            </div>
+
+            <div class="demo-section">
+                <h4>🧪 Demo Credentials</h4>
+                <p><strong>Teacher:</strong> doctor@buc.edu.eg / 123456</p>
+                <p><strong>Student:</strong> student@buc.edu.eg / 123456</p>
+            </div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="register-form" class="login-box register-box" style="display:none">
+            <div class="logo-section">
+                <div style="font-size:5rem;margin-bottom:10px">🎓</div>
+                <h1>EduPro</h1>
+                <p>Create a new account</p>
+            </div>
+
+            <div id="register-alert" class="alert"></div>
+
+            <div class="form-group">
+                <label for="reg-name">Full Name *</label>
+                <input type="text" id="reg-name" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+                <label for="reg-email">Email Address *</label>
+                <input type="email" id="reg-email" placeholder="Your email">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Password * (min 6 characters)</label>
+                <input type="password" id="reg-password" placeholder="Choose a password">
+            </div>
+            <div class="form-group">
+                <label for="reg-role">Role *</label>
+                <select id="reg-role">
+                    <option value="">— Select Role —</option>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher / Instructor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="reg-department">Department</label>
+                <input type="text" id="reg-department" placeholder="e.g. Computer Science">
+            </div>
+            <div class="form-group">
+                <label for="reg-level">Level (Students only)</label>
+                <select id="reg-level">
+                    <option value="1">Level 1</option>
+                    <option value="2">Level 2</option>
+                    <option value="3">Level 3</option>
+                    <option value="4">Level 4</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="register()">✅ Create Account</button>
+
+            <div class="toggle-auth">
+                Already have an account? <a onclick="toggleAuth('login')">Sign In</a>
+            </div>
+        </div>
+
+    </div>
+</div><!-- /auth-page -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PAGE: Student Dashboard
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="student-page" class="page">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>🎓</span> EduPro
+            </div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" data-tab="student-courses"  onclick="studentNav('student-courses')">📚 Courses</a></li>
+                <li><a class="nav-link" data-tab="student-mycourses" onclick="studentNav('student-mycourses')">📖 My Courses</a></li>
+                <li><a class="nav-link" data-tab="student-progress" onclick="studentNav('student-progress')">📊 Progress</a></li>
+                <li><a class="nav-link" data-tab="student-grades"   onclick="studentNav('student-grades')">🏅 Grades</a></li>
+                <li><a class="nav-link" data-tab="student-certs"    onclick="studentNav('student-certs')">🏆 Certificates</a></li>
+                <li><a class="nav-link" data-tab="student-profile"  onclick="studentNav('student-profile')">👤 Profile</a></li>
+                <li><a class="nav-link logout" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="student-alert" class="alert" style="max-width:1400px;margin:10px auto 0;padding:0 20px"></div>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-card">
+                <div class="user-avatar">👨‍🎓</div>
+                <h3 id="student-name">Student</h3>
+                <p>Student</p>
+            </div>
+            <div class="stats-box">
+                <div class="stat-item">
+                    <span class="stat-number" id="s-stat-enrolled">0</span>
+                    <span class="stat-label">Enrolled Courses</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="s-stat-avg">—</span>
+                    <span class="stat-label">Average Grade</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="s-stat-certs">0</span>
+                    <span class="stat-label">Certificates</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Tab: Available Courses -->
+            <div id="student-courses" class="tab-content">
+                <h2>📚 Available Courses</h2>
+                <div id="available-courses" class="courses-grid">
+                    <div class="no-data"><div class="no-data-icon">⏳</div><p>Loading…</p></div>
+                </div>
+            </div>
+
+            <!-- Tab: My Courses -->
+            <div id="student-mycourses" class="tab-content">
+                <h2>📖 My Courses</h2>
+                <div id="my-courses-list" class="courses-grid"></div>
+            </div>
+
+            <!-- Tab: Progress -->
+            <div id="student-progress" class="tab-content">
+                <h2>📊 My Progress</h2>
+                <div id="progress-list" class="progress-list"></div>
+            </div>
+
+            <!-- Tab: Grades -->
+            <div id="student-grades" class="tab-content">
+                <h2>🏅 My Grades</h2>
+                <div id="grades-table-wrap"></div>
+            </div>
+
+            <!-- Tab: Certificates -->
+            <div id="student-certs" class="tab-content">
+                <h2>🏆 My Certificates</h2>
+                <div id="certificates-grid" class="certificates-grid"></div>
+            </div>
+
+            <!-- Tab: Profile -->
+            <div id="student-profile" class="tab-content">
+                <h2>👤 My Profile</h2>
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👨‍🎓</div>
+                        <div class="profile-info">
+                            <h2 id="sp-name">—</h2>
+                            <p id="sp-email">—</p>
+                            <p>Student</p>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Department</div>
+                            <div class="profile-detail-value" id="sp-dept">—</div>
+                        </div>
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Student ID</div>
+                            <div class="profile-detail-value" id="sp-id">—</div>
+                        </div>
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Level</div>
+                            <div class="profile-detail-value" id="sp-level">—</div>
+                        </div>
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Phone</div>
+                            <div class="profile-detail-value" id="sp-phone">—</div>
+                        </div>
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Joined</div>
+                            <div class="profile-detail-value" id="sp-joined">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div><!-- /student-page -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     PAGE: Teacher Dashboard
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="teacher-page" class="page">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>🎓</span> EduPro
+            </div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" data-tab="teacher-stats"    onclick="teacherNav('teacher-stats')">📊 Dashboard</a></li>
+                <li><a class="nav-link" data-tab="teacher-courses"  onclick="teacherNav('teacher-courses')">📚 My Courses</a></li>
+                <li><a class="nav-link" data-tab="teacher-create"   onclick="teacherNav('teacher-create')">➕ Create Course</a></li>
+                <li><a class="nav-link" data-tab="teacher-lecture"  onclick="teacherNav('teacher-lecture')">🎬 Add Lecture</a></li>
+                <li><a class="nav-link" data-tab="teacher-quiz"     onclick="teacherNav('teacher-quiz')">📝 Create Quiz</a></li>
+                <li><a class="nav-link" data-tab="teacher-students" onclick="teacherNav('teacher-students')">👥 Students</a></li>
+                <li><a class="nav-link" data-tab="teacher-profile"  onclick="teacherNav('teacher-profile')">👤 Profile</a></li>
+                <li><a class="nav-link logout" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="teacher-alert" class="alert" style="max-width:1400px;margin:10px auto 0;padding:0 20px"></div>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-card">
+                <div class="user-avatar">👨‍🏫</div>
+                <h3 id="teacher-name">Instructor</h3>
+                <p>Instructor</p>
+            </div>
+            <div class="stats-box">
+                <div class="stat-item">
+                    <span class="stat-number" id="t-stat-courses">0</span>
+                    <span class="stat-label">My Courses</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="t-stat-students">0</span>
+                    <span class="stat-label">Total Students</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Tab: Statistics -->
+            <div id="teacher-stats" class="tab-content">
+                <h2>📊 Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="ts-courses">0</h3>
+                        <p>Total Courses</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="ts-students">0</h3>
+                        <p>Total Students</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="ts-lectures">0</h3>
+                        <p>Total Lectures</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="ts-quizzes">0</h3>
+                        <p>Total Quizzes</p>
+                    </div>
+                </div>
+                <h2 style="margin-top:30px">Recent Courses</h2>
+                <div id="teacher-courses-list" class="courses-grid"></div>
+            </div>
+
+            <!-- Tab: My Courses -->
+            <div id="teacher-courses" class="tab-content">
+                <h2>📚 My Courses</h2>
+                <div id="teacher-courses-list-2" class="courses-grid"></div>
+            </div>
+
+            <!-- Tab: Create Course -->
+            <div id="teacher-create" class="tab-content">
+                <h2>➕ Create New Course</h2>
+                <form id="create-course-form" class="form-large" onsubmit="event.preventDefault()">
+                    <div class="form-group">
+                        <label for="c-title">Course Title *</label>
+                        <input type="text" id="c-title" placeholder="e.g. Introduction to Python">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-desc">Description *</label>
+                        <textarea id="c-desc" placeholder="Describe what students will learn…"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-category">Category *</label>
+                        <input type="text" id="c-category" placeholder="e.g. Computer Science, Mathematics">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-level">Level *</label>
+                        <select id="c-level">
+                            <option value="">— Select Level —</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-icon">Course Icon (emoji)</label>
+                        <input type="text" id="c-icon" placeholder="📚" maxlength="4">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-requirements">Requirements</label>
+                        <textarea id="c-requirements" placeholder="Pre-requisites for this course…"></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="createCourse()">🚀 Create Course</button>
+                </form>
+            </div>
+
+            <!-- Tab: Add Lecture -->
+            <div id="teacher-lecture" class="tab-content">
+                <h2>🎬 Add Lecture</h2>
+                <form id="add-lecture-form" class="form-large" onsubmit="event.preventDefault()">
+                    <div class="form-group">
+                        <label for="lec-course-id">Course *</label>
+                        <select id="lec-course-id">
+                            <option value="">— Select a Course —</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="lec-title">Lecture Title *</label>
+                        <input type="text" id="lec-title" placeholder="e.g. Introduction to Variables">
+                    </div>
+                    <div class="form-group">
+                        <label for="lec-desc">Description *</label>
+                        <textarea id="lec-desc" placeholder="What does this lecture cover?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="lec-video">YouTube Video URL</label>
+                        <input type="url" id="lec-video" placeholder="https://www.youtube.com/watch?v=…">
+                    </div>
+                    <div class="form-group">
+                        <label for="lec-duration">Duration</label>
+                        <input type="text" id="lec-duration" placeholder="e.g. 45 min">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="addLecture()">📤 Add Lecture</button>
+                </form>
+            </div>
+
+            <!-- Tab: Create Quiz -->
+            <div id="teacher-quiz" class="tab-content">
+                <h2>📝 Create Quiz</h2>
+                <form id="create-quiz-form" class="form-large" onsubmit="event.preventDefault()">
+                    <div class="form-group">
+                        <label for="qz-course-id">Course *</label>
+                        <select id="qz-course-id">
+                            <option value="">— Select a Course —</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qz-title">Quiz Title *</label>
+                        <input type="text" id="qz-title" placeholder="e.g. Quiz 1: Variables &amp; Types">
+                    </div>
+                    <div class="form-group">
+                        <label for="qz-duration">Duration (minutes)</label>
+                        <input type="number" id="qz-duration" placeholder="30" min="1" max="180">
+                    </div>
+
+                    <h3 style="margin:25px 0 15px;color:var(--primary-color)">Questions</h3>
+                    <div id="questions-builder"></div>
+
+                    <button type="button" class="btn btn-secondary" style="margin-top:0" onclick="addQuestion()">➕ Add Question</button>
+                    <button type="button" class="btn btn-primary" onclick="addQuiz()">💾 Create Quiz</button>
+                </form>
+            </div>
+
+            <!-- Tab: Students -->
+            <div id="teacher-students" class="tab-content">
+                <h2>👥 Enrolled Students</h2>
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Progress</th>
+                            <th>Avg Grade</th>
+                            <th>Enrolled</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-tbody">
+                        <tr><td colspan="6" class="no-data">Loading…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Tab: Profile -->
+            <div id="teacher-profile" class="tab-content">
+                <h2>👤 My Profile</h2>
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👨‍🏫</div>
+                        <div class="profile-info">
+                            <h2 id="tp-name">—</h2>
+                            <p id="tp-email">—</p>
+                            <p>Instructor</p>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Department</div>
+                            <div class="profile-detail-value" id="tp-dept">—</div>
+                        </div>
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Phone</div>
+                            <div class="profile-detail-value" id="tp-phone">—</div>
+                        </div>
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Bio</div>
+                            <div class="profile-detail-value" id="tp-bio">—</div>
+                        </div>
+                        <div class="profile-detail">
+                            <div class="profile-detail-label">Joined</div>
+                            <div class="profile-detail-value" id="tp-joined">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div><!-- /teacher-page -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     MODAL: Course Details
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="course-modal" class="modal" onclick="if(event.target===this)hideModal('course-modal')">
+    <div class="modal-content course-details">
+        <span class="close" onclick="hideModal('course-modal')">&times;</span>
+
+        <h2 id="modal-course-title">Course Title</h2>
+        <p id="modal-course-desc" style="color:#666;margin-bottom:20px"></p>
+
+        <div class="course-info-grid">
+            <div class="info-item">
+                <div class="info-label">👨‍🏫 Instructor</div>
+                <div class="info-value" id="modal-course-teacher">—</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">📊 Level</div>
+                <div class="info-value" id="modal-course-level">—</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">🏷 Category</div>
+                <div class="info-value" id="modal-course-category">—</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">👥 Enrolled Students</div>
+                <div class="info-value" id="modal-course-students">0</div>
+            </div>
+            <div class="info-item" style="grid-column:1/-1">
+                <div class="info-label">📋 Requirements</div>
+                <div class="info-value" id="modal-course-req">—</div>
+            </div>
+        </div>
+
+        <div class="lectures-section">
+            <h3>📹 Lectures</h3>
+            <div id="modal-lectures"></div>
+        </div>
+
+        <div class="quizzes-section">
+            <h3>📝 Quizzes</h3>
+            <div id="modal-quizzes"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     MODAL: Lecture Viewer
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="lecture-modal" class="modal" onclick="if(event.target===this)hideModal('lecture-modal')">
+    <div class="modal-content" style="max-width:800px">
+        <span class="close" onclick="hideModal('lecture-modal')">&times;</span>
+
+        <h2 id="lv-title" style="color:var(--primary-color);margin-bottom:10px">Lecture</h2>
+        <p id="lv-description" style="color:#666;margin-bottom:20px"></p>
+
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-bottom:20px">
+            <iframe id="lv-video" src="" frameborder="0" allowfullscreen
+                style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:8px"></iframe>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button id="lv-pdf" class="btn btn-secondary" style="display:none">📄 Download PDF</button>
+            <button id="lv-done" class="btn btn-success">✅ Mark as Complete</button>
+            <button class="btn btn-secondary" onclick="hideModal('lecture-modal')">Close</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     MODAL: Quiz
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="quiz-modal" class="modal">
+    <div class="modal-content quiz-modal quiz-container">
+        <div id="quiz-inner"></div>
+    </div>
+</div>
+
+
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
